@@ -1,0 +1,26 @@
+:root {
+  --bg-base: #0b090a;
+  --text-main: #f5f0f1;
+  --text-muted: #a69598;
+
+  --accent-primary: #be123c;
+  --accent-secondary: #e11d48;
+  --accent-glow: rgba(190, 18, 60, 0.38);
+
+  --orb-1: rgba(159, 18, 57, 0.28);
+  --orb-2: rgba(127, 29, 29, 0.24);
+  --orb-3: rgba(217, 119, 87, 0.14);
+
+  --glass-bg: rgba(255, 240, 243, 0.035);
+  --glass-bg-hover: rgba(255, 240, 243, 0.065);
+  --glass-border: rgba(255, 230, 235, 0.11);
+  --glass-border-highlight: rgba(255, 230, 235, 0.25);
+  --glass-blur: 18px;
+  --glass-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.72);
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+}
