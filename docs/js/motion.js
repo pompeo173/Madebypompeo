@@ -1,7 +1,67 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const revealItems = document.querySelectorAll("[data-reveal]");
+
+  if (revealItems.length > 0 && !reducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
+
+  const switches = document.querySelectorAll("[data-liquid-switch]");
+
+  switches.forEach((switchBox) => {
+    const indicator = switchBox.querySelector(".liquid-indicator");
+    const buttons = switchBox.querySelectorAll(".switch-btn");
+
+    const moveIndicator = (targetBtn) => {
+      if (!indicator || !targetBtn) return;
+      indicator.style.width = `${targetBtn.offsetWidth}px`;
+      indicator.style.transform = `translateX(${targetBtn.offsetLeft - 4}px)`;
+    };
+
+    const initialActive = switchBox.querySelector(".switch-btn.is-active");
+    if (initialActive) {
+      moveIndicator(initialActive);
+      window.addEventListener("resize", () => moveIndicator(switchBox.querySelector(".switch-btn.is-active")));
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("is-active")) return;
+
+        buttons.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        moveIndicator(btn);
+
+        const targetName = btn.dataset.tabTarget;
+        document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
+          panel.hidden = panel.dataset.tabPanel !== targetName;
+        });
+      });
+    });
+  });
+
+  if (reducedMotion) return;
 
   const tiltCards = document.querySelectorAll("[data-tilt]");
 
