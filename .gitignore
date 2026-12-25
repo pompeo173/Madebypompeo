@@ -1,0 +1,17 @@
+# Секреты и локальные настройки (НИКОГДА не отправлять на GitHub)
+.env
+.env.*
+!.env.example
+
+# Настройки редакторов и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Зависимости и логи (на будущее)
+__pycache__/
+venv/
+node_modules/
+vendor/
+*.log
